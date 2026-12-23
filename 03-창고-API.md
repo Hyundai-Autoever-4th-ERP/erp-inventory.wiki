@@ -312,4 +312,4 @@ GET /internal/inventory/supply-warehouse?branchCode=WH-BR-001
 
 ---
 
-이전: [02. 데이터 모델](02-데이터-모델) · 다음: 04. 입고 (I1, I6)
+이전: [02. 데이터 모델](02-데이터-모델) · 다음: [04. 입고 (I1, I6)](04-입고)
