@@ -15,10 +15,10 @@
 
 | ID | 요청 | 권한 | 컨트롤러 | 서비스 메서드 | 성공 |
 |---|---|---|---|---|---|
-| W1 | `POST /api/inventory/warehouses` | ADMIN, HQ_MANAGER | 54~60줄 | `createWarehouse` 61~83줄 | 201 |
-| W2 | `GET /api/inventory/warehouses` | 토큰 검사 없음 | 76~80줄 | `getWarehouses` 43~51줄 | 200, 배열 |
-| W3 | `GET /api/inventory/warehouses/{warehouseId}` | 토큰 검사 없음 | 111~114줄 | `getWarehouse` 54~58줄 | 200 |
-| W4 | `PATCH /api/inventory/warehouses/{warehouseId}` | ADMIN, HQ_MANAGER | 131~137줄 | `updateWarehouse` 86~139줄 | 200 |
+| W1 | `POST /api/inventory/warehouses` | ADMIN, HQ_MANAGER | 54\~60줄 | `createWarehouse` 61\~83줄 | 201 |
+| W2 | `GET /api/inventory/warehouses` | 토큰 검사 없음 | 76\~80줄 | `getWarehouses` 43\~51줄 | 200, 배열 |
+| W3 | `GET /api/inventory/warehouses/{warehouseId}` | 토큰 검사 없음 | 111\~114줄 | `getWarehouse` 54\~58줄 | 200 |
+| W4 | `PATCH /api/inventory/warehouses/{warehouseId}` | ADMIN, HQ_MANAGER | 131\~137줄 | `updateWarehouse` 86\~139줄 | 200 |
 
 - 컨트롤러는 [`WarehouseController`](https://github.com/Hyundai-Autoever-4th-ERP/erp-inventory/blob/6f8f37311b8eb723a9c16ad0587762d024a0f165/src/main/java/erp/inventory/warehouse/presentation/WarehouseController.java), 서비스는 [`WarehouseService`](https://github.com/Hyundai-Autoever-4th-ERP/erp-inventory/blob/6f8f37311b8eb723a9c16ad0587762d024a0f165/src/main/java/erp/inventory/warehouse/application/WarehouseService.java)입니다.
 - 컨트롤러 파일은 W1 → W2 → W3 → W4 순서로 적혀 있습니다. 이 페이지도 같은 순서로 읽습니다.
@@ -92,7 +92,7 @@ public ApiResponse<WarehouseResponse> createWarehouse(
 |---|---|---|---|
 | 1 | 64~66 | `existsByCode`로 코드 중복 검사 | 400 `DUPLICATE_WAREHOUSE_CODE` |
 | 2 | 69 | `validateSupplyWarehouse` (공급 본사 행에 `FOR UPDATE` 락) | 400 `INVALID_SUPPLY_WAREHOUSE` |
-| 3 | 72~74 | `Warehouse.create(...)`로 엔티티 생성. `active`는 항상 `true`로 시작 (`Warehouse` 57~70줄) | |
+| 3 | 72\~74 | `Warehouse.create(...)`로 엔티티 생성. `active`는 항상 `true`로 시작 (`Warehouse` 57\~70줄) | |
 | 4 | 75~82 | `saveAndFlush`로 INSERT를 바로 실행. 유니크 위반이면 잡아서 400으로 바꿈 | 400 `DUPLICATE_WAREHOUSE_CODE` |
 
 **왜 중복 검사를 두 번(1번, 4번) 할까?**
@@ -236,7 +236,7 @@ deactivate(), 커밋 → 락 풀림                 (이제 진행) 공급 본�
 0번 단계가 없다면 두 요청이 서로 "다른 활성 본사가 있다"고 보고 둘 다 성공해 활성 본사가 0개가 됩니다. 본사 비활성화 요청은 활성 본사 **전체**를 먼저 잠그므로 한 요청씩 차례로 검사합니다. 모든 요청이 id 순으로 잠그기 때문에 서로 엇갈려 기다리는 데드락도 없습니다 (`WarehouseRepository` 58~62줄 주석).
 
 **지점 비활성화는 왜 본사 목록을 잠그지 않을까?**
-지점 수정은 "지점 → 공급 본사" 순서로 잠급니다. 지점 비활성화가 "본사 목록 → 지점" 순서로 잠그면 순서가 엇갈려, 두 요청이 서로 상대의 락을 기다리는 데드락이 생길 수 있습니다 (90~93줄 주석). 그래서 0번 단계는 본사 비활성화일 때만 실행됩니다. 그 판단에 쓰는 `findTypeById`(95줄)는 엔티티가 아니라 유형 값만 읽습니다. 엔티티를 락 없이 먼저 읽어 두면, 뒤에서 락을 걸고 다시 조회해도 먼저 읽은 옛 값이 쓰이기 때문입니다 (`WarehouseRepository` 52~56줄 주석).
+지점 수정은 "지점 → 공급 본사" 순서로 잠급니다. 지점 비활성화가 "본사 목록 → 지점" 순서로 잠그면 순서가 엇갈려, 두 요청이 서로 상대의 락을 기다리는 데드락이 생길 수 있습니다 (90\~93줄 주석). 그래서 0번 단계는 본사 비활성화일 때만 실행됩니다. 그 판단에 쓰는 `findTypeById`(95줄)는 엔티티가 아니라 유형 값만 읽습니다. 엔티티를 락 없이 먼저 읽어 두면, 뒤에서 락을 걸고 다시 조회해도 먼저 읽은 옛 값이 쓰이기 때문입니다 (`WarehouseRepository` 52\~56줄 주석).
 
 ---
 
@@ -251,7 +251,7 @@ deactivate(), 커밋 → 락 풀림                 (이제 진행) 공급 본�
 
 - 그래서 "입고 검사는 활성이라고 통과했는데, 입고가 끝나기 전에 창고가 꺼지는" 일이 생기지 않습니다.
 - 사용하는 곳: `InboundService` 225, 253줄, `OutboundService` 124줄, `ReservationService` 184줄, `AdjustmentService` 110줄, `SafetyStockService` 47줄. 자세한 흐름은 04~07 페이지에서 봅니다.
-- `WarehouseRepository` 49~51줄의 `FOR SHARE` 설명 주석은 `findByCodeForShare`(64~66줄)에 대한 것입니다. 사이에 다른 메서드가 끼어 있어 위치가 떨어져 있습니다.
+- `WarehouseRepository` 49\~51줄의 `FOR SHARE` 설명 주석은 `findByCodeForShare`(64\~66줄)에 대한 것입니다. 사이에 다른 메서드가 끼어 있어 위치가 떨어져 있습니다.
 
 ---
 
@@ -264,7 +264,7 @@ GET /internal/inventory/supply-warehouse?branchCode=WH-BR-001
 
 - 송승준 님이 성능 개선 PR #70("예약 출고 일괄 차감과 공급 창고·부품 재고 조회 최적화")에서 추가했습니다. 테스트 이름이 "판매 승인 시 ..."라서, 판매 승인 때 지점의 공급 본사를 알아내는 용도로 보입니다 (`WarehouseControllerTest` 67~80줄).
 - 함께 추가된 것: `WarehouseService.getSupplyCode`, `WarehouseRepository.findActiveSupplyCode`, `WarehouseControllerTest.supplyWarehouse`. W1~W4 코드는 바뀌지 않았고, 서비스 맨 위에 메서드가 끼어서 `WarehouseService`의 나머지 줄 번호가 5줄 밀렸습니다.
-- 흐름: `SupplyWarehouseController` 18~21줄 → `WarehouseService.getSupplyCode` 35~38줄 → `WarehouseRepository.findActiveSupplyCode` 28~33줄.
+- 흐름: `SupplyWarehouseController` 18\~21줄 → `WarehouseService.getSupplyCode` 35\~38줄 → `WarehouseRepository.findActiveSupplyCode` 28\~33줄.
 - 쿼리 하나로 **지점이 활성 지점이고, 공급 창고가 활성 본사인 경우에만** 본사 코드를 돌려줍니다. 아니면 404 `WAREHOUSE_NOT_FOUND`입니다.
 - `/internal/**`이라 토큰을 받지 않고, `@Hidden`이라 Swagger 문서에도 나오지 않습니다. Home의 내부 API 표(I1~I6)에는 아직 ID가 없습니다.
 
@@ -303,7 +303,7 @@ GET /internal/inventory/supply-warehouse?branchCode=WH-BR-001
 | 테스트 | 확인하는 것 |
 |---|---|
 | `WarehouseControllerTest` 268~376줄 | W1: 201, 401, 403, 코드 형식, 길이, 공급 창고 규칙, 저장 시 중복(367줄: `existsByCode`가 거짓으로 답하게 해서 동시 요청 재현) |
-| `WarehouseControllerTest` 83~90줄, 140~235줄 | W2: 배열 응답, 검색, 필터, 정렬, 같은 값 순서, 본사 맨 뒤, 틀린 조건 400 |
+| `WarehouseControllerTest` 83\~90줄, 140\~235줄 | W2: 배열 응답, 검색, 필터, 정렬, 같은 값 순서, 본사 맨 뒤, 틀린 조건 400 |
 | `WarehouseControllerTest` 93~127줄 | W3: 200, 400 `INVALID_TYPE_VALUE`, 404 |
 | `WarehouseControllerTest` 397~585줄 | W4: 부분 수정, 비활성화/재활성화, 409 두 가지, 여러 줄 주소, 공백 값 |
 | ⚡ `WarehouseControllerTest` 67~80줄 | 공급 본사 조회 내부 API (성능 개선 #70에서 추가) |

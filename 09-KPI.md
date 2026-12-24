@@ -25,8 +25,8 @@
 | 화면 | 재고 조회 | 본사 홈 (대시보드) |
 | 권한 | 로그인한 누구나 | ADMIN, HQ_MANAGER, HQ_STAFF (지점은 403) |
 | 범위 | 본사는 전체, 지점은 자기 창고 | 항상 전체 |
-| 컨트롤러 | `StockController` 83~86줄 | `DashboardController` 43~47줄 |
-| 서비스 | `StockService.getSummary` 109~134줄 | `StockService.getDashboardKpi` 143~155줄 |
+| 컨트롤러 | `StockController` 83\~86줄 | `DashboardController` 43\~47줄 |
+| 서비스 | `StockService.getSummary` 109\~134줄 | `StockService.getDashboardKpi` 143\~155줄 |
 
 카드도 같습니다: **총 SKU, 부족 재고, 재고 없음, 최근 7일 조정.** SKU는 부품 코드 하나를 뜻합니다. (코드의 D1 설명에서는 "재고 없음"을 "무재고"라고 부릅니다.)
 
@@ -62,7 +62,7 @@
 | | S5 (재고 화면) | D1 (대시보드) |
 |---|---|---|
 | 단위 | 재고 행 (창고 × 부품) | 부품 (SKU) |
-| 메서드 | `countByStatus` 288~290줄 | `countSkusByStatus` 280~286줄 (`distinct()`가 있음) |
+| 메서드 | `countByStatus` 288\~290줄 | `countSkusByStatus` 280\~286줄 (`distinct()`가 있음) |
 | 이유 | 카드를 누르면 아래 목록이 그 상태로 걸러지는데, **목록 건수와 같아야** 함 (106줄 주석) | 화면 안내서의 단위가 "SKU 수" (137줄 주석) |
 
 - S5의 약속은 실제로 지켜집니다. 같은 임시 DB에서 S1을 `status=WARN`으로 조회하면 110건, `status=GONE`이면 49건입니다.
@@ -356,4 +356,4 @@ return readOnly(ISOLATION_REPEATABLE_READ, () -> {
 
 ---
 
-이전: [08. 재고 이력 (M1)](08-재고-이력) · 다음: 10. 동시성과 멱등성
+이전: [08. 재고 이력 (M1)](08-재고-이력) · 다음: [10. 동시성과 멱등성](10-동시성과-멱등성)
